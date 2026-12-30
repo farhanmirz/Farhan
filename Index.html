@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b16;color:#00eaff;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:25px;font-size:27px;font-weight:bold;letter-spacing:5px}
+.status{color:#65aaff;font-size:13px}
+.circle{
+ width:190px;height:190px;border:3px solid #00eaff;
+ border-radius:50%;margin:65px auto 25px;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 25px #00eaff,inset 0 0 25px #007bff;
+ font-size:55px;cursor:pointer;
+}
+button{
+ background:#061b32;color:#00eaff;
+ border:1px solid #00eaff;padding:14px 24px;
+ border-radius:12px;font-size:16px;margin:8px;
+}
+#response{color:white;margin:25px;padding:15px}
+input{
+ background:#101c2d;color:white;border:1px solid #00eaff;
+ padding:14px;border-radius:10px;width:65%;
+}
+#tasks{text-align:left;margin:20px;padding:10px;color:white}
+</style>
+</head>
+<body>
+
+<header>J.A.R.V.I.S</header>
+<div class="status">PERSONAL AI ASSISTANT • ONLINE</div>
+
+<div class="circle" onclick="listen()">🎙️</div>
+
+<h3>VOICE COMMAND CENTER</h3>
+<p class="status">Tap the microphone to speak</p>
+
+<div id="response">Hello! I am JARVIS. How can I help you?</div>
+
+<button onclick="listen()">START LISTENING</button>
+
+<h3>MY TASK LIST</h3>
+<input id="task" placeholder="Enter your task">
+<button onclick="addTask()">ADD +</button>
+
+<div id="tasks"></div>
+
+<script>
+function speak(text){
+ document.getElementById("response").innerText=text;
+ let speech=new SpeechSynthesisUtterance(text);
+ speech.lang="en-US";
+ speechSynthesis.speak(speech);
+}
+
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){speak("Voice recognition is not supported in this browser.");return;}
+ let recognition=new SR();
+ recognition.lang="en-IN";
+ recognition.onresult=function(e){
+ let command=e.results[0][0].transcript;
+ speak("You said "+command);
+ };
+ recognition.onerror=function(){
+ speak("Please allow microphone permission.");
+ };
+ recognition.start();
+}
+
+function addTask(){
+ let task=document.getElementById("task");
+ if(task.value.trim()=="")return;
+ let item=document.createElement("p");
+ item.innerText="✓ "+task.value;
+ document.getElementById("tasks").appendChild(item);
+ task.value="";
+}
+</script>
+
+</body>
+</html>
